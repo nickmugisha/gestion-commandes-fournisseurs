@@ -1,0 +1,99 @@
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(180deg, #06080f 0%, #0b1020 55%, #05070d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.splash-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(71, 99, 255, 0.12), transparent 35%),
+    radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.04), transparent 45%);
+  pointer-events: none;
+}
+
+.splash-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: splashFadeIn 0.8s ease;
+}
+
+.splash-title {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.18),
+    0 0 22px rgba(95, 122, 255, 0.25),
+    0 0 40px rgba(95, 122, 255, 0.18);
+}
+
+.splash-subtitle {
+  margin-top: 14px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: rgba(230, 236, 255, 0.78);
+  text-transform: uppercase;
+}
+
+.splash-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.splash-progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #3b82f6 0%, #7c3aed 50%, #60a5fa 100%);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.7);
+  animation: splashLoad 3s linear forwards;
+}
+
+@keyframes splashLoad {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes splashFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .splash-title {
+    font-size: 48px;
+    letter-spacing: 8px;
+  }
+
+  .splash-subtitle {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    padding: 0 20px;
+  }
+}

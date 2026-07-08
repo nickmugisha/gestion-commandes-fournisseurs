@@ -1,0 +1,72 @@
+.agc-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agc-logo-mark {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #ffffff, #dbe5ff);
+  color: #1f2b6d;
+  box-shadow: 0 12px 30px rgba(2, 8, 50, 0.18);
+}
+
+.agc-logo-orbit {
+  position: absolute;
+  inset: -20px;
+  background: conic-gradient(from 180deg, transparent, rgba(64, 92, 190, 0.32), transparent 35%);
+  animation: logoSpin 6s linear infinite;
+}
+
+.agc-logo-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 22px;
+}
+
+.agc-logo-text strong {
+  display: block;
+  line-height: 1;
+  font-size: 25px;
+  letter-spacing: 1px;
+  font-weight: 950;
+}
+
+.agc-logo-text span {
+  display: block;
+  margin-top: 6px;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  font-weight: 850;
+  opacity: 0.75;
+}
+
+.agc-logo-light { color: #ffffff; }
+.agc-logo-dark { color: #16215e; }
+
+.agc-logo-dark .agc-logo-mark {
+  background: linear-gradient(145deg, #1e2b69, #334fc0);
+  color: #ffffff;
+}
+
+.agc-logo.compact .agc-logo-mark {
+  width: 62px;
+  height: 62px;
+  border-radius: 22px;
+}
+
+.agc-logo.compact .agc-logo-text {
+  display: none;
+}
+
+@keyframes logoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

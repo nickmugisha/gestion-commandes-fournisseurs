@@ -1,0 +1,143 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.signup-container {
+  background-color: #eef2fb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: sans-serif;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 36px 28px;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 32px rgba(45, 58, 140, 0.10);
+}
+
+.logo-box {
+  background-color: #2d3a8c;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 20px;
+  width: 110px;
+}
+
+.logo-title { font-size: 20px; font-weight: bold; display: block; }
+.logo-sub { font-size: 9px; display: block; letter-spacing: 1px; }
+
+.app-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2d3a8c;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.create-link {
+  color: #5b6fd6;
+  font-size: 13px;
+  margin-bottom: 20px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.form-group {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: #555;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f5f7ff;
+  border: 1px solid #e0e4f5;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.input-wrapper input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 13px;
+  color: #333;
+  background: transparent;
+}
+
+.icon { margin-left: 10px; cursor: pointer; font-size: 15px; }
+
+.signup-btn {
+  margin-top: 20px;
+  width: 100%;
+  background-color: #2d3a8c;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.signup-btn:hover { background-color: #1e2a6e; }
+
+.footer-text {
+  margin-top: 20px;
+  color: #5b6fd6;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.form-error {
+  background: #ffe8e8;
+  color: #b42318;
+  border: 1px solid #ffb3b3;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.input-wrapper select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+}
+
+.form-success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 14px;
+  text-align: center;
+}

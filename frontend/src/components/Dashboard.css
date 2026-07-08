@@ -1,0 +1,225 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f2fb;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 200px;
+  background-color: #2d3a8c;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  min-height: 100vh;
+}
+
+.sidebar-logo {
+  text-align: center;
+  color: white;
+  margin-bottom: 36px;
+}
+
+.sidebar-logo-title { font-size: 22px; font-weight: bold; display: block; }
+.sidebar-logo-sub { font-size: 9px; letter-spacing: 1px; display: block; opacity: 0.8; }
+
+.nav-label {
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.nav-item {
+  display: block;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.12);
+  color: white;
+}
+
+/* Main */
+.main-content {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-name { font-weight: bold; font-size: 15px; color: #2d3a8c; }
+
+.admin-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #d0d5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* Stat cards */
+.stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 24px;
+  flex: 1;
+  min-width: 130px;
+  box-shadow: 0 2px 12px rgba(45,58,140,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label { font-size: 12px; color: #888; }
+.stat-value { font-size: 24px; font-weight: bold; color: #2d3a8c; }
+
+/* Table */
+.table-card {
+  background: white;
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(45,58,140,0.08);
+  margin-bottom: 24px;
+}
+
+.commandes-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.commandes-table thead tr {
+  background-color: #2d3a8c;
+  color: white;
+}
+
+.commandes-table th {
+  padding: 14px 18px;
+  font-size: 13px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.commandes-table td {
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #333;
+  border-bottom: 1px solid #f0f2fb;
+}
+
+.commandes-table tbody tr:hover { background: #f8f9ff; }
+
+.statut-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.statut-encours { background-color: #3b82f6; }
+.statut-livre { background-color: #22c55e; }
+.statut-attente { background-color: #f97316; }
+
+/* Charts */
+.charts-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 24px;
+  flex: 1;
+  min-width: 280px;
+  box-shadow: 0 2px 12px rgba(45,58,140,0.08);
+}
+
+.chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3a8c;
+  margin-bottom: 16px;
+}
+
+
+.sidebar-logo-small {
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.sidebar-truck {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.form-error {
+  background: #ffe8e8;
+  color: #b42318;
+  border: 1px solid #ffb3b3;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.empty-text {
+  text-align: center;
+  color: #64748b;
+  padding: 18px;
+}
+
+.statut-annule {
+  background: #fecaca !important;
+  color: #991b1b !important;
+  border: 1px solid #ef4444 !important;
+}
+
+.statut-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}

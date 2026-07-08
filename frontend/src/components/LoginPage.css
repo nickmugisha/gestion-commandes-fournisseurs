@@ -1,0 +1,394 @@
+/* ==========================================================================
+   AGC APP — Auth pages
+   Base layout/colors kept as-is. Animation layer added below.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.auth-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #eef1fb 0%, #f7f8fd 45%, #ffffff 100%);
+}
+
+.auth-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 94, 196, 0.9) 0%, rgba(74, 94, 196, 0) 72%);
+  animation-name: authParticleFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes authParticleFloat {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--peak-opacity, 0.25);
+  }
+  88% {
+    opacity: var(--peak-opacity, 0.25);
+  }
+  100% {
+    transform: translateY(-115vh) translateX(var(--drift-x, 20px));
+    opacity: 0;
+  }
+}
+
+.auth-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(30, 39, 97, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-logo {
+  background-color: #1e2761;
+  color: #fff;
+  width: 92px;
+  height: 92px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 24px rgba(30, 39, 97, 0.35);
+}
+
+.auth-logo strong {
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.auth-logo span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.auth-title {
+  color: #1e2761;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.auth-subtitle {
+  color: #8991ab;
+  font-size: 14px;
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.auth-group {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.auth-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e2761;
+  margin-bottom: 8px;
+}
+
+.auth-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #eef1fb;
+  border-radius: 12px;
+  padding: 4px 6px 4px 16px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.auth-input-wrap:focus-within {
+  border-color: #4a5ec4;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(74, 94, 196, 0.15);
+}
+
+.auth-input-wrap input {
+  border: none;
+  outline: none;
+  background: transparent;
+  flex: 1;
+  font-size: 14px;
+  color: #2b2b2b;
+  padding: 13px 0;
+}
+
+.auth-toggle {
+  border: none;
+  background: transparent;
+  color: #4a5ec4;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.auth-toggle:hover {
+  background: rgba(74, 94, 196, 0.1);
+}
+
+.auth-toggle:active {
+  transform: scale(0.94);
+}
+
+.auth-btn {
+  width: 100%;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #1e2761 0%, #2d3a8c 100%);
+  background-size: 180% 180%;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.25s ease, background-position 0.5s ease;
+  box-shadow: 0 10px 24px rgba(30, 39, 97, 0.25);
+}
+
+.auth-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.auth-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow: 0 14px 30px rgba(30, 39, 97, 0.32);
+}
+
+.auth-btn:hover:not(:disabled)::after {
+  left: 130%;
+}
+
+.auth-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.auth-btn:focus-visible {
+  outline: 3px solid #9db0ff;
+  outline-offset: 2px;
+}
+
+.auth-btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-btn-loading {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: authDotBounce 1s ease-in-out infinite;
+}
+
+.auth-dot:nth-child(2) { animation-delay: 0.15s; }
+.auth-dot:nth-child(3) { animation-delay: 0.3s; }
+
+.auth-switch {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #8991ab;
+  text-align: center;
+}
+
+.auth-switch button {
+  border: none;
+  background: transparent;
+  color: #4a5ec4;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.auth-switch button:hover {
+  color: #1e2761;
+  text-decoration: underline;
+}
+
+.auth-error {
+  width: 100%;
+  background: #ffe8e8;
+  color: #b42318;
+  border: 1px solid #ffb3b3;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Animation layer — page entrance, focus micro-interactions, feedback
+   ========================================================================== */
+
+/* Card: slides/scales in with a Swiper-style ease-out curve */
+.auth-card-enter {
+  animation: authCardEnter 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes authCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Logo: gentle pop-in followed by a slow ambient breathe */
+.auth-logo-enter {
+  animation: authLogoPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both,
+    authLogoBreathe 4s ease-in-out 0.8s infinite;
+}
+
+@keyframes authLogoPop {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes authLogoBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+/* Staggered fade-up for the rest of the form, Swiper-slide style spacing */
+.auth-fade-in {
+  opacity: 0;
+  animation: authFadeUp 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.auth-delay-1 { animation-delay: 0.16s; }
+.auth-delay-2 { animation-delay: 0.22s; }
+.auth-delay-3 { animation-delay: 0.28s; }
+.auth-delay-4 { animation-delay: 0.34s; }
+.auth-delay-5 { animation-delay: 0.4s; }
+.auth-delay-6 { animation-delay: 0.46s; }
+
+@keyframes authFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Error banner: drop in, plus a shake on the card on failed login */
+.auth-error-enter {
+  animation: authErrorDrop 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes authErrorDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card-shake {
+  animation: authShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes authShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+@keyframes authDotBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.6; }
+  40% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .auth-page,
+  .auth-card-enter,
+  .auth-logo-enter,
+  .auth-fade-in,
+  .auth-error-enter,
+  .auth-card-shake,
+  .auth-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .auth-particles {
+    display: none;
+  }
+}
